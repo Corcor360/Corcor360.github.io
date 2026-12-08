@@ -166,8 +166,8 @@
         <a class="back-link" href="PPLE-Home.html">Volver al inicio</a>
       </div>
       <p class="subtitle">
-        Usa datos en vivo de VS Tracker para asignar aleatoriamente 5
-        conductores, 5 VIP y 5 suplentes de los 20 mejores jugadores.
+        Usa datos en vivo de VS Tracker para asignar aleatoriamente 10
+        conductores, 0 VIP y 5 suplentes de los 20 mejores jugadores.
       </p>
       <div class="lang-switch">
         <label for="language-select">Idioma</label>
@@ -219,14 +219,14 @@
       <div class="selection-grid">
         <section class="role-card" aria-labelledby="driver-title">
           <h3 id="driver-title">Conductor</h3>
-          <p class="role-count" id="driver-count">0 / 5</p>
+          <p class="role-count" id="driver-count">0 / 10</p>
           <ol id="driver-list" class="role-list"></ol>
           <p id="driver-empty" class="role-empty">Sin asignaciones aún.</p>
         </section>
 
         <section class="role-card" aria-labelledby="vip-title">
           <h3 id="vip-title">VIP</h3>
-          <p class="role-count" id="vip-count">0 / 5</p>
+          <p class="role-count" id="vip-count">0 / 0</p>
           <ol id="vip-list" class="role-list"></ol>
           <p id="vip-empty" class="role-empty">Sin asignaciones aún.</p>
         </section>
@@ -307,6 +307,11 @@
       const CONDUCTOR_COOLDOWN_DAYS = 14;
       const SCORE_RANGE_MIN = 7200000;
       const SCORE_RANGE_MAX = 12000000;
+      const ROLE_COUNTS = {
+        driver: 10,
+        vip: 0,
+        substitute: 5,
+      };
       const LOCALE = "es-ES";
       const MESSAGES = {
         loading: "Cargando datos del tracker...",
@@ -325,8 +330,8 @@
             : "Se necesitan al menos 15 jugadores elegibles después de las exclusiones y el enfriamiento de 14 días para conductor.",
         ready: (rowCount, isFiltered) =>
           isFiltered
-            ? `Se cargaron ${rowCount} jugadores elegibles del VS Tracker con el filtro de 7.2M-12M en Construcción/Tecnología/Héroe. Haz clic en Generar equipos aleatorios para elegir 5 conductores, 5 VIP y 5 suplentes.`
-            : `Se cargaron ${rowCount} jugadores elegibles del VS Tracker después de las exclusiones. Haz clic en Generar equipos aleatorios para elegir 5 conductores, 5 VIP y 5 suplentes.`,
+            ? `Se cargaron ${rowCount} jugadores elegibles del VS Tracker con el filtro de 7.2M-12M en Construcción/Tecnología/Héroe. Haz clic en Generar equipos aleatorios para elegir 10 conductores, 0 VIP y 5 suplentes.`
+            : `Se cargaron ${rowCount} jugadores elegibles del VS Tracker después de las exclusiones. Haz clic en Generar equipos aleatorios para elegir 10 conductores, 0 VIP y 5 suplentes.`,
         randomDone:
           "Equipos aleatorios generados. Usa Exportar CSV para descargar la selección actual.",
         loadError: (message) =>
@@ -745,7 +750,7 @@
           const roleState = state.assignment[roleKey];
           const view = roleViews[roleKey];
           view.list.innerHTML = "";
-          view.count.textContent = `${roleState.length} / 5`;
+          view.count.textContent = `${roleState.length} / ${ROLE_COUNTS[roleKey]}`;
 
           if (roleState.length === 0) {
             view.empty.style.display = "block";
@@ -771,8 +776,8 @@
       function generateRandomTeams() {
         const randomized = shuffleArray(state.topPlayers).slice(0, 15);
 
-        state.assignment.driver = randomized.slice(0, 5);
-        state.assignment.vip = randomized.slice(5, 10);
+        state.assignment.driver = randomized.slice(0, 10);
+        state.assignment.vip = randomized.slice(10, 10);
         state.assignment.substitute = randomized.slice(10, 15);
 
         renderAssignment();
