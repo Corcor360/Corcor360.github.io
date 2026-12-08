@@ -261,18 +261,21 @@
 
       const roleViews = {
         driver: {
+          card: document.getElementById("driver-title").closest(".role-card"),
           list: document.getElementById("driver-list"),
           empty: document.getElementById("driver-empty"),
           count: document.getElementById("driver-count"),
           label: "Driver",
         },
         vip: {
+          card: document.getElementById("vip-title").closest(".role-card"),
           list: document.getElementById("vip-list"),
           empty: document.getElementById("vip-empty"),
           count: document.getElementById("vip-count"),
           label: "VIP",
         },
         substitute: {
+          card: document.getElementById("substitute-title").closest(".role-card"),
           list: document.getElementById("substitute-list"),
           empty: document.getElementById("substitute-empty"),
           count: document.getElementById("substitute-count"),
@@ -749,6 +752,7 @@
         ["driver", "vip", "substitute"].forEach((roleKey) => {
           const roleState = state.assignment[roleKey];
           const view = roleViews[roleKey];
+          view.card.hidden = ROLE_COUNTS[roleKey] === 0;
           view.list.innerHTML = "";
           view.count.textContent = `${roleState.length} / ${ROLE_COUNTS[roleKey]}`;
 
