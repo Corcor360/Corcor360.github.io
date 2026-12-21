@@ -78,11 +78,11 @@
   },
   {
     "canonical": "Samuraistang",
-    "aliases": ["Mummystang", "Mustang4ever", "Samuraistang"]
+    "aliases": ["Mummystang", "Mustang4ever", "Samuraistang", "SantaStang"]
   },
   {
     "canonical": "MFKNdansir68",
-    "aliases": ["Dansir68", "MFKNdansir68"]
+    "aliases": ["Dansir68", "MFKNdansir68", "MFKNDansir"]
   },
   {
     "canonical": "OoO Sia OoO",
@@ -151,5 +151,17 @@
   {
     "canonical": "MaWaLa",
     "aliases": ["MaWaLa", "Big MaW"]
+  },
+  {
+    "canonical": "Queen NagEm",
+    "aliases": ["Queen NagEm", "Queen Moo NagEm"]
+  },
+  {
+    "canonical": "Caro144",
+    "aliases": ["Caro144", "Caro"]
+  },
+  {
+    "canonical": "ThatDarBBarn",
+    "aliases": ["ThatDarBBarn", "darn that barn"]
   }
 ]
