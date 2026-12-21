@@ -197,7 +197,7 @@
         </button>
         <label class="filter-toggle" for="range-filter-checkbox">
           <input id="range-filter-checkbox" type="checkbox" disabled />
-          Construction, Tech, Hero: 7.2M to 12M
+          Radar, Construction, Tech, Hero: 7.2M to 12M
         </label>
       </div>
 
@@ -947,6 +947,7 @@
             const hero = getValue(cells, headerMap.hero);
             const mobilization = getValue(cells, headerMap.mobilization);
             const buster = getValue(cells, headerMap.buster);
+            const radarScore = toNumber(radar);
             const constructionScore = toNumber(construction);
             const techScore = toNumber(tech);
             const heroScore = toNumber(hero);
@@ -978,6 +979,7 @@
             dataRows.push({
               username,
               weeklyTotal: computedWeeklyTotal,
+              radarScore,
               constructionScore,
               techScore,
               heroScore,

@@ -197,7 +197,7 @@
         </button>
         <label class="filter-toggle" for="range-filter-checkbox">
           <input id="range-filter-checkbox" type="checkbox" disabled />
-          Construção, Tecnologia, Herói: 7.2M a 12M
+          Radar, Construção, Tecnologia, Herói: 7.2M a 12M
         </label>
       </div>
 
@@ -686,6 +686,9 @@
 
       function isScoreRangeMatch(player) {
         return (
+          player.radarScore !== null &&
+          player.radarScore >= SCORE_RANGE_MIN &&
+          player.radarScore <= SCORE_RANGE_MAX &&
           player.constructionScore !== null &&
           player.constructionScore >= SCORE_RANGE_MIN &&
           player.constructionScore <= SCORE_RANGE_MAX &&
@@ -944,6 +947,7 @@
             const hero = getValue(cells, headerMap.hero);
             const mobilization = getValue(cells, headerMap.mobilization);
             const buster = getValue(cells, headerMap.buster);
+            const radarScore = toNumber(radar);
             const constructionScore = toNumber(construction);
             const techScore = toNumber(tech);
             const heroScore = toNumber(hero);
@@ -975,6 +979,7 @@
             dataRows.push({
               username,
               weeklyTotal: computedWeeklyTotal,
+              radarScore,
               constructionScore,
               techScore,
               heroScore,
