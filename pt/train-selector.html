@@ -197,7 +197,8 @@
         </button>
         <label class="filter-toggle" for="range-filter-checkbox">
           <input id="range-filter-checkbox" type="checkbox" disabled />
-          Radar, Construção, Tecnologia, Herói: 7.2M a 12M
+          Radar, Construção, Tecnologia, Herói: 7.2M a 12M;
+          Mobilização, Buster: 7.2M+
         </label>
       </div>
 
@@ -697,7 +698,11 @@
           player.techScore <= SCORE_RANGE_MAX &&
           player.heroScore !== null &&
           player.heroScore >= SCORE_RANGE_MIN &&
-          player.heroScore <= SCORE_RANGE_MAX
+          player.heroScore <= SCORE_RANGE_MAX &&
+          player.mobilizationScore !== null &&
+          player.mobilizationScore >= SCORE_RANGE_MIN &&
+          player.busterScore !== null &&
+          player.busterScore >= SCORE_RANGE_MIN
         );
       }
 
@@ -951,6 +956,8 @@
             const constructionScore = toNumber(construction);
             const techScore = toNumber(tech);
             const heroScore = toNumber(hero);
+            const mobilizationScore = toNumber(mobilization);
+            const busterScore = toNumber(buster);
 
             let totalScore = getValue(cells, headerMap["total score"]);
 
@@ -983,6 +990,8 @@
               constructionScore,
               techScore,
               heroScore,
+              mobilizationScore,
+              busterScore,
             });
           }
 
